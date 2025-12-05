@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Landing Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Background images according to device type */
+        body {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Default (desktop) background */
+        body {
+            background-image: url('your-desktop-image.jpg');
+        }
+
+        /* Tablet background */
+        @media (max-width: 992px) {
+            body {
+                background-image: url('your-tablet-image.jpg');
+            }
+        }
+
+        /* Mobile background */
+        @media (max-width: 600px) {
+            body {
+                background-image: url('your-mobile-image.jpg');
+            }
+        }
+
+        /* Popup card */
+        .popup-card {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            width: 80%;
+            max-width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: popIn 0.6s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .popup-card h2 {
+            margin: 0 0 10px 0;
+        }
+
+        .popup-card button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .popup-card button:hover {
+            background: #1259b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pop-in Go Back Card -->
+    <div class="popup-card">
+        <h2>Want to go back?</h2>
+        <p>You can return to the previous page anytime.</p>
+        <button onclick="history.back()">Go Back</button>
+    </div>
+
+</body>
+</html>
